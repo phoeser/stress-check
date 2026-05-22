@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress-Check – Einwilligung</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container consent-container">
+        <h1>Stress-Check</h1>
+        <h2>Einwilligung zur Kameranutzung</h2>
+
+        <div class="consent-box">
+            <h3>Was passiert mit deinem Video?</h3>
+
+            <div class="consent-item">
+                <strong>Zweck:</strong>
+                Dein Webcam-Video wird analysiert, um deinen Puls und
+                Stresslevel anhand von Hautfarbveränderungen zu berechnen.
+            </div>
+
+            <div class="consent-item">
+                <strong>Verarbeitung:</strong>
+                Das Video wird ausschließlich im Arbeitsspeicher des Servers
+                verarbeitet. Es wird keine Kopie gespeichert.
+            </div>
+
+            <div class="consent-item">
+                <strong>Löschung:</strong>
+                Die Videodaten werden sofort nach der Analyse gelöscht.
+                Es bleiben nur die berechneten Messwerte (Puls, HRV, Stress-Score).
+            </div>
+
+            <div class="consent-item">
+                <strong>Speicherort:</strong>
+                Die Verarbeitung erfolgt auf einem Server in Deutschland
+                (Hetzner, Falkenstein/Nürnberg).
+            </div>
+
+            <div class="consent-item">
+                <strong>Tracking:</strong>
+                Dieses Tool verwendet keine Cookies, kein Analytics und kein Tracking.
+            </div>
+        </div>
+
+        <div class="consent-actions">
+            <label class="consent-checkbox">
+                <input type="checkbox" id="consent-check">
+                Ich habe die Informationen gelesen und stimme der
+                einmaligen Verarbeitung meines Webcam-Videos zu.
+            </label>
+
+            <button id="consent-btn" class="btn btn-primary" disabled>
+                Weiter zum Stress-Check
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('consent-check');
+        const button = document.getElementById('consent-btn');
+
+        checkbox.addEventListener('change', () => {
+            button.disabled = !checkbox.checked;
+        });
+
+        button.addEventListener('click', () => {
+            if (checkbox.checked) {
+                sessionStorage.setItem('consent', 'true');
+                window.location.href = '/app';
+            }
+        });
+    </script>
+</body>
+</html>

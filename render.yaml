@@ -1,0 +1,13 @@
+# Render Blueprint – Automatische Konfiguration beim Deployment
+# Docs: https://docs.render.com/blueprint-spec
+
+services:
+  - type: web
+    name: stress-check
+    runtime: docker
+    region: frankfurt
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"

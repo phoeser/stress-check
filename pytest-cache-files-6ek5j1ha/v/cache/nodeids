@@ -1,0 +1,19 @@
+[
+  "tests/test_hrv_analysis.py::TestAnalyzeHRV::test_full_pipeline",
+  "tests/test_hrv_analysis.py::TestHRVMetrics::test_rmssd_constant_intervals",
+  "tests/test_hrv_analysis.py::TestHRVMetrics::test_rmssd_variable_intervals",
+  "tests/test_hrv_analysis.py::TestHRVMetrics::test_sdnn_constant_intervals",
+  "tests/test_hrv_analysis.py::TestNNIntervals::test_basic_calculation",
+  "tests/test_hrv_analysis.py::TestNNIntervals::test_filters_artifacts",
+  "tests/test_hrv_analysis.py::TestNNIntervals::test_rejects_too_few_peaks",
+  "tests/test_hrv_analysis.py::TestStressScore::test_relaxed_state",
+  "tests/test_hrv_analysis.py::TestStressScore::test_score_range",
+  "tests/test_hrv_analysis.py::TestStressScore::test_stress_levels",
+  "tests/test_hrv_analysis.py::TestStressScore::test_stressed_state",
+  "tests/test_rppg_engine.py::TestBPMEstimation::test_confidence_low_for_noise",
+  "tests/test_rppg_engine.py::TestBPMEstimation::test_known_frequency",
+  "tests/test_rppg_engine.py::TestBandpassFilter::test_passes_heart_rate_frequency",
+  "tests/test_rppg_engine.py::TestBandpassFilter::test_removes_dc_component",
+  "tests/test_rppg_engine.py::TestPOSAlgorithm::test_detects_embedded_pulse",
+  "tests/test_rppg_engine.py::TestPOSAlgorithm::test_output_length_matches_input"
+]

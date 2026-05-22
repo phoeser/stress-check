@@ -1,0 +1,4 @@
+{
+  "tests/test_hrv_analysis.py::TestAnalyzeHRV::test_full_pipeline": true,
+  "tests/test_rppg_engine.py::TestPOSAlgorithm::test_detects_embedded_pulse": true
+}

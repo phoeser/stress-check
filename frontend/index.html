@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress-Check – Pulsmessung</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Stress-Check</h1>
+        <p class="subtitle">Webcam-basierte Puls- und Stressmessung</p>
+
+        <!-- Fehler-Anzeige -->
+        <div id="error-section" class="section error-box hidden">
+            <p id="error-text"></p>
+            <button id="error-retry-btn" class="btn btn-secondary">Erneut versuchen</button>
+        </div>
+
+        <!-- Kamera-Bereich -->
+        <div id="camera-section" class="section">
+            <video id="webcam" autoplay playsinline muted></video>
+            <div id="countdown" class="countdown hidden"></div>
+
+            <p class="hint">
+                Halte dein Gesicht ruhig und gleichmäßig beleuchtet.
+                Vermeide starke Bewegungen während der Aufnahme.
+            </p>
+
+            <div class="controls">
+                <button id="start-btn" class="btn btn-primary" disabled>
+                    Messung starten (30 Sek.)
+                </button>
+                <button id="stop-btn" class="btn btn-secondary hidden">
+                    Vorzeitig auswerten
+                </button>
+            </div>
+
+            <div id="progress-bar" class="progress hidden">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Analyse-Status -->
+        <div id="status-section" class="section hidden">
+            <div class="spinner"></div>
+            <p id="status-text">Video wird analysiert...</p>
+            <p class="hint">Das kann einige Sekunden dauern.</p>
+        </div>
+
+        <!-- Ergebnis-Bereich -->
+        <div id="result-section" class="section hidden">
+            <div class="result-grid">
+                <!-- Stress-Ampel -->
+                <div class="result-card stress-card">
+                    <div id="stress-indicator" class="stress-indicator">
+                        <span id="stress-score" class="stress-score">--</span>
+                    </div>
+                    <p id="stress-label" class="stress-label">Stress-Level</p>
+                </div>
+
+                <!-- Puls -->
+                <div class="result-card">
+                    <span class="result-value" id="bpm-value">--</span>
+                    <span class="result-unit">BPM</span>
+                    <span class="result-label">Herzfrequenz</span>
+                    <span class="result-confidence" id="confidence">--</span>
+                </div>
+
+                <!-- HRV-Metriken -->
+                <div class="result-card">
+                    <span class="result-value" id="rmssd-value">--</span>
+                    <span class="result-unit">ms</span>
+                    <span class="result-label">RMSSD</span>
+                    <span class="result-hint">Erholungsfähigkeit</span>
+                </div>
+
+                <div class="result-card">
+                    <span class="result-value" id="sdnn-value">--</span>
+                    <span class="result-unit">ms</span>
+                    <span class="result-label">SDNN</span>
+                    <span class="result-hint">Gesamtvariabilität</span>
+                </div>
+
+                <div class="result-card">
+                    <span class="result-value" id="lfhf-value">--</span>
+                    <span class="result-unit">Ratio</span>
+                    <span class="result-label">LF/HF</span>
+                    <span class="result-hint">Sympathikus / Parasympathikus</span>
+                </div>
+            </div>
+
+            <!-- BVP-Signal Chart -->
+            <div class="chart-container">
+                <h3>Pulssignal (BVP)</h3>
+                <canvas id="bvp-chart"></canvas>
+            </div>
+
+            <div class="disclaimer">
+                Dieses Tool ist ein Wellness-Gadget, kein medizinisches Gerät.
+                Die Werte dienen der Orientierung und ersetzen keine ärztliche Diagnose.
+            </div>
+
+            <div class="controls">
+                <button id="retry-btn" class="btn btn-primary">
+                    Neue Messung
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

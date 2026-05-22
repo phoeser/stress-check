@@ -1,0 +1,501 @@
+/* ============================================================
+   Stress-Check – Design inspiriert von nicole-ohlemueller.de
+   Warmes, professionelles Coaching-Design mit Erdtönen
+   ============================================================ */
+
+/* === Google Font Import === */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* === CSS Custom Properties === */
+:root {
+    --color-bg: #faf8f5;
+    --color-bg-warm: #f4f0eb;
+    --color-card: #ffffff;
+    --color-text: #3d3530;
+    --color-text-light: #7a6f66;
+    --color-text-muted: #a89f96;
+    --color-heading: #2c2420;
+    --color-accent: #5b7a5e;
+    --color-accent-hover: #4a6a4d;
+    --color-accent-light: rgba(91, 122, 94, 0.1);
+    --color-border: #e8e2db;
+    --color-border-light: #f0ece7;
+
+    /* Stress-Ampel */
+    --color-stress-low: #5b7a5e;
+    --color-stress-low-bg: rgba(91, 122, 94, 0.12);
+    --color-stress-low-glow: rgba(91, 122, 94, 0.2);
+    --color-stress-medium: #c4943a;
+    --color-stress-medium-bg: rgba(196, 148, 58, 0.12);
+    --color-stress-medium-glow: rgba(196, 148, 58, 0.2);
+    --color-stress-high: #b94a48;
+    --color-stress-high-bg: rgba(185, 74, 72, 0.12);
+    --color-stress-high-glow: rgba(185, 74, 72, 0.2);
+
+    /* Typography */
+    --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 0.75rem;
+    --space-md: 1.25rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 50%;
+}
+
+/* === Reset & Basis === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: var(--space-xl) var(--space-md);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+    max-width: 640px;
+    width: 100%;
+}
+
+/* === Typography === */
+h1 {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    text-align: center;
+    margin-bottom: 0.25rem;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--color-heading);
+    margin-bottom: var(--space-md);
+}
+
+h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-heading);
+}
+
+.subtitle {
+    text-align: center;
+    color: var(--color-text-light);
+    margin-bottom: var(--space-xl);
+    font-size: 1rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+}
+
+/* === Sections === */
+.section {
+    margin-bottom: var(--space-lg);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* === Webcam === */
+#webcam {
+    width: 100%;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-warm);
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 2px 12px rgba(60, 53, 48, 0.06);
+}
+
+.countdown {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+#camera-section {
+    position: relative;
+}
+
+.hint {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    margin-top: var(--space-sm);
+    line-height: 1.5;
+}
+
+/* === Buttons === */
+.controls {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+.btn {
+    padding: 0.85rem 2.25rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    letter-spacing: 0.01em;
+}
+
+.btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--color-accent);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(91, 122, 94, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--color-accent-hover);
+    box-shadow: 0 4px 16px rgba(91, 122, 94, 0.25);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--color-card);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--color-bg-warm);
+    border-color: var(--color-text-muted);
+}
+
+/* === Progress Bar === */
+.progress {
+    height: 4px;
+    background: var(--color-border);
+    border-radius: 2px;
+    margin-top: var(--space-md);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--color-accent);
+    border-radius: 2px;
+    width: 0%;
+    transition: width 0.5s linear;
+}
+
+/* === Spinner === */
+.spinner {
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-accent);
+    border-radius: var(--radius-full);
+    animation: spin 1s linear infinite;
+    margin: var(--space-xl) auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+#status-section {
+    text-align: center;
+}
+
+#status-section p {
+    color: var(--color-text-light);
+}
+
+/* === Fehler-Anzeige === */
+.error-box {
+    background: var(--color-stress-high-bg);
+    border: 1px solid rgba(185, 74, 72, 0.25);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    text-align: center;
+}
+
+.error-box p {
+    color: var(--color-stress-high);
+    margin-bottom: var(--space-md);
+    font-size: 0.95rem;
+}
+
+/* === Ergebnis-Karten === */
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.result-card {
+    background: var(--color-card);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    border: 1px solid var(--color-border-light);
+    box-shadow: 0 1px 6px rgba(60, 53, 48, 0.04);
+    transition: box-shadow 0.25s ease;
+}
+
+.result-card:hover {
+    box-shadow: 0 4px 16px rgba(60, 53, 48, 0.08);
+}
+
+.result-value {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.result-unit {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.result-label {
+    font-size: 0.85rem;
+    color: var(--color-text-light);
+    margin-top: var(--space-xs);
+    font-weight: 500;
+}
+
+.result-hint {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.result-confidence {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+/* === Stress-Ampel === */
+.stress-card {
+    grid-column: span 2;
+    padding: var(--space-xl) var(--space-lg);
+}
+
+.stress-indicator {
+    width: 130px;
+    height: 130px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-warm);
+    border: 2px solid var(--color-border);
+    transition: all 0.6s ease;
+}
+
+.stress-indicator.low {
+    background: var(--color-stress-low-bg);
+    border-color: var(--color-stress-low);
+    box-shadow: 0 0 40px var(--color-stress-low-glow);
+}
+
+.stress-indicator.medium {
+    background: var(--color-stress-medium-bg);
+    border-color: var(--color-stress-medium);
+    box-shadow: 0 0 40px var(--color-stress-medium-glow);
+}
+
+.stress-indicator.high {
+    background: var(--color-stress-high-bg);
+    border-color: var(--color-stress-high);
+    box-shadow: 0 0 40px var(--color-stress-high-glow);
+}
+
+.stress-indicator.low .stress-score { color: var(--color-stress-low); }
+.stress-indicator.medium .stress-score { color: var(--color-stress-medium); }
+.stress-indicator.high .stress-score { color: var(--color-stress-high); }
+
+.stress-score {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.stress-label {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: var(--space-sm);
+    color: var(--color-heading);
+}
+
+/* === Chart === */
+.chart-container {
+    background: var(--color-card);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin-bottom: var(--space-lg);
+    border: 1px solid var(--color-border-light);
+    box-shadow: 0 1px 6px rgba(60, 53, 48, 0.04);
+}
+
+.chart-container h3 {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    margin-bottom: var(--space-md);
+    font-weight: 500;
+    font-family: var(--font-body);
+}
+
+/* === Disclaimer === */
+.disclaimer {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    margin-bottom: var(--space-lg);
+    padding: 0 var(--space-md);
+    line-height: 1.6;
+}
+
+/* === Consent Page === */
+.consent-container {
+    max-width: 560px;
+}
+
+.consent-container h2 {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--color-text-light);
+    font-weight: 300;
+    font-family: var(--font-body);
+}
+
+.consent-box {
+    background: var(--color-card);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    margin: var(--space-lg) 0;
+    border: 1px solid var(--color-border-light);
+    box-shadow: 0 1px 6px rgba(60, 53, 48, 0.04);
+}
+
+.consent-box h3 {
+    margin-bottom: var(--space-md);
+    color: var(--color-heading);
+}
+
+.consent-item {
+    margin-bottom: var(--space-md);
+    line-height: 1.6;
+    font-size: 0.92rem;
+    color: var(--color-text);
+}
+
+.consent-item strong {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.consent-actions {
+    text-align: center;
+}
+
+.consent-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+    font-size: 0.92rem;
+    line-height: 1.5;
+    cursor: pointer;
+    text-align: left;
+    color: var(--color-text);
+}
+
+.consent-checkbox input {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--color-accent);
+}
+
+/* === Trennlinie (optional für Sektionen) === */
+.divider {
+    height: 1px;
+    background: var(--color-border);
+    margin: var(--space-xl) 0;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+    body {
+        padding: var(--space-lg) var(--space-sm);
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stress-card {
+        grid-column: span 1;
+    }
+
+    .result-value {
+        font-size: 2rem;
+    }
+
+    .stress-indicator {
+        width: 110px;
+        height: 110px;
+    }
+
+    .stress-score {
+        font-size: 2.4rem;
+    }
+}
